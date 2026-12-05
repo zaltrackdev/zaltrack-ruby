@@ -38,7 +38,7 @@ module ZalTrack
       call_operation("get_account", params, request_options)
     end
 
-    # Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its f…
+    # Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's i…
     #
     # +GET /history+
     #
@@ -90,11 +90,11 @@ module ZalTrack
       call_operation("search_zalando", params, request_options)
     end
 
-    # Track a product. Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seco…
+    # Track a product. Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the back…
     #
     # +POST /products+
     #
-    # @param product [String] (required) article reference (NI112N022-A11) or Zalando product link
+    # @param product [String] (required) article reference (NI112N022-A11) or Zalando product link. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its li…
     # @param marketplace [String] Zalando store, e.g. de for zalando.de. A product link sets it on its own.
     # @param target_price [Numeric] Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
     # @param interval_minutes [Integer] Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
@@ -113,7 +113,7 @@ module ZalTrack
     # @param target_price [Numeric] Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
     # @param interval_minutes [Integer] Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
     # @param alert_on_drop [Boolean] Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
-    # @param paused [Boolean] Stop checking (and charging) for now; false resumes
+    # @param paused [Boolean] Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
     # @param request_options [Hash, nil] +:method+ ("GET"/"POST"), +:timeout+ (seconds), +:headers+
     # @return [JsonResponse]
     def update_product(request_options: nil, **params)

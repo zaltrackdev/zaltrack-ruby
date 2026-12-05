@@ -126,7 +126,7 @@ A transport is any object with `call(method:, url:, headers:, body:, timeout:)` 
 | `get_product` | GET `/products/{id}` | The product's latest state and every price read of the period, oldest first. The history covers every read of this article reference on thi… |
 | `list_products` | GET `/products` | Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with article_id (and marketplace) to k… |
 | `search_zalando` | GET `/search` | Zalando search results (sponsored included), to find the article reference of a product. Free, limited to 30 searches per hour. |
-| `track_product` | POST `/products` | Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true unti… |
+| `track_product` | POST `/products` | Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search… |
 | `update_product` | PATCH `/products/{id}` | Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target pr… |
 
 ## All ZalTrack SDKs
